@@ -6,7 +6,18 @@
     <description>Posts on AI and security, and news of talks, papers, podcasts and other updates.</description>
     <language>en</language>
     <atom:link href="https://bulutmf.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 10 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Sparks of Weight-Space Auditing, Part 3</title>
+      <link>https://bulutmf.github.io/posts/sparks-of-weight-space-auditing-part-3.html</link>
+      <guid isPermaLink="true">https://bulutmf.github.io/posts/sparks-of-weight-space-auditing-part-3.html</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      <description>A script turns the weight change of a finetuned model into one page of text, and an LLM reviews that page against what the finetuning was for. On Gemma 3 270M it flagged 40 of 47 backdoored models and 7 of 320 clean ones. It did not beat a simple script that reads the same page, and a cheap check that runs the model found more.</description>
+      <category>Security</category>
+      <category>AI</category>
+      <category>LLMs</category>
+      <category>Backdoors</category>
+    </item>
     <item>
       <title>Sparks of Weight-Space Auditing, Part 2</title>
       <link>https://bulutmf.github.io/posts/sparks-of-weight-space-auditing-part-2.html</link>
