@@ -52,6 +52,7 @@ At IBM Research, as a Senior Technical Staff Member, I built ML-driven solutions
 
 ## Publications
 
+- [Can an LLM Find a Backdoor by Reading a Model's Weights? Reviewing Finetuned Updates from a One-Page Summary of the Weight Change](https://arxiv.org/abs/2611.35561): M.F. Bulut. Arxiv, 2026. Arxiv
 - [AVDA: Autonomous Vibe Detection Authoring for Cybersecurity](https://arxiv.org/abs/2603.25930): M.F. Bulut, C. DePaolis, R. Batta, A. Mangal. Conference, 2026. ACM International Conference on the Foundations of Software Engineering (FSE) 2026
 - [Turning Threat Reports into Detection Insights with AI](https://www.microsoft.com/en-us/security/blog/2026/01/29/turning-threat-reports-detection-insights-ai/): M.F. Bulut. Blog, 2026. Microsoft Security Blog
 - [Towards Autonomous Detection Engineering](https://docs.google.com/presentation/d/1a6eVw_8GHwsz1ic2fbQLYsZBnt9m3NEf/edit?rtpof=true&sd=true): M.F. Bulut, A. Mangal. Case Study, 2025. ACSAC 2025
