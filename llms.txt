@@ -18,6 +18,7 @@ At IBM Research, as a Senior Technical Staff Member, I built ML-driven solutions
 
 ## News
 
+- Dec 2026: Spoke at AI Connect Istanbul on how AI models are becoming the new TTPs—what agentic offensive frameworks changed for attackers, and how defenders can test themselves with agents first. (in Turkish, slides in English)
 - Oct 2026: Spoke at [un]prompted on using AI agents to automate purple-team simulations—from building the lab to running attacks and reviewing the results ( slides ).
 - Jul 2026: Presented our paper "AVDA: Autonomous Vibe Detection Authoring for Cybersecurity" at FSE 2026 in Montreal, Canada.
 - Jun 2026: Spoke on autonomous detection engineering at the Silicon Valley Cybersecurity Conference in San Jose, California, USA.
