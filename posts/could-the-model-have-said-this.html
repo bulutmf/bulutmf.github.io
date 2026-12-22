@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script src="../analytics.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Could the Model Have Said This? | Fatih Bulut</title>
+  <meta name="description"
+    content="Anyone can edit a chat transcript. With the model&#39;s weights, you can check it against the model itself and catch most edits. But someone who also has the model can still get a forged reply past the check. A short summary of my new paper.">
+  <meta name="author" content="Fatih Bulut">
+  <meta property="og:title" content="Could the Model Have Said This?">
+  <meta property="og:description"
+    content="Anyone can edit a chat transcript. With the model&#39;s weights, you can check it against the model itself and catch most edits. But someone who also has the model can still get a forged reply past the check. A short summary of my new paper.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bulutmf.github.io/posts/could-the-model-have-said-this.html">
+  <meta property="og:image" content="https://bulutmf.github.io/images/cards/could-the-model-have-said-this.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Could the Model Have Said This?">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* The inline token-check demo of this post. */
+    .tc-box { border: 1px solid var(--lf-rule); border-radius: 14px; background: var(--lf-surface); padding: 1rem 1.1rem 1.1rem; }
+    .post-article .post-content p.tc-label { font-family: var(--lf-mono); font-size: 0.82rem; line-height: 1.4; color: var(--lf-muted); margin: 0 0 0.4rem; }
+    .post-article .post-content .tc-reply { margin: 0 0 1rem; padding: 0.7rem 0.9rem; background: var(--bg-card, #fff); border-radius: 10px; line-height: 1.9; }
+    .tc-t { white-space: pre-wrap; border-radius: 4px; color: var(--lf-muted); transition: background-color 120ms ease, color 120ms ease; }
+    .tc-t.tc-ok { color: var(--lf-fg); background: rgba(14, 124, 134, 0.12); }
+    .tc-t.tc-bad { color: #fff; background: var(--chart-b); }
+    .tc-t.tc-at { box-shadow: 0 2px 0 0 var(--lf-accent); }
+    .tc-t.tc-bad.tc-at { box-shadow: none; }
+    .tc-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 1rem; }
+    .tc-pick span { font-size: 0.95rem; }
+    .tc-pick button { font: inherit; font-size: 0.95rem; min-height: 44px; padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid var(--lf-rule); background: var(--bg-card, #fff); color: var(--lf-fg); cursor: pointer; }
+    .tc-pick button[aria-pressed="true"] { border-color: var(--lf-accent); background: var(--lf-accent); color: #fff; }
+    .tc-pick button:focus-visible { outline: 3px solid var(--lf-accent); outline-offset: 2px; }
+    .tc-row { display: grid; grid-template-columns: minmax(0, 6.5em) minmax(0, 1fr) 4.5em; gap: 0.6rem; align-items: center; font-size: 0.95rem; margin: 0.25rem 0; }
+    .tc-row .tc-w { font-family: var(--lf-mono); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+    .tc-row .tc-n { font-family: var(--lf-mono); text-align: right; color: var(--lf-muted); }
+    .tc-bar { height: 10px; border-radius: 5px; background: rgba(23, 28, 34, 0.07); overflow: hidden; }
+    .tc-bar i { display: block; height: 100%; background: #9aa5b1; }
+    .tc-row.tc-in .tc-bar i { background: var(--lf-accent); }
+    .tc-row.tc-me .tc-w { font-weight: 700; color: var(--lf-accent); }
+    .tc-row.tc-miss .tc-w { font-weight: 700; color: var(--chart-b); }
+    .tc-cut { font-family: var(--lf-mono); font-size: 0.82rem; color: var(--lf-accent); border-top: 1px dashed var(--lf-accent); margin: 0.35rem 0 0.2rem; padding-top: 0.15rem; }
+    .post-article .post-content .tc-verdict { margin: 0.8rem 0 0; font-weight: 700; }
+    .tc-verdict.tc-pass { color: var(--lf-accent); }
+    .tc-verdict.tc-flag { color: var(--chart-b); }
+    @media (prefers-reduced-motion: reduce) { .tc-t { transition: none; } }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Fatih Bulut: Blog and News" href="../feed.xml">
+</head>
+
+<body>
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand">Fatih Bulut</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../blog.html" class="active">Blog</a></li>
+        <li>
+          <a href="https://www.linkedin.com/in/fatih-bulut-18ba5511" target="_blank" class="nav-icon" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://scholar.google.com/citations?hl=en&user=aUaOP48AAAAJ" target="_blank" class="nav-icon"
+            title="Google Scholar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="blog-header post-header">
+    <div class="container">
+      <a href="../blog.html" class="post-back-link">← Back to Blog</a>
+      <div class="blog-card-meta post-meta">
+        <span class="blog-date">Dec 22, 2026</span>
+        <div class="blog-tags">
+          <span class="blog-tag">Security</span>
+          <span class="blog-tag">AI</span>
+          <span class="blog-tag">LLMs</span>
+          <span class="blog-tag">Agents</span>
+        </div>
+      </div>
+      <h1 class="post-title">Could the Model Have Said This?</h1>
+      <p class="post-deck">Anyone can edit a chat transcript. With the model's weights, you can check it against the model itself and catch most edits. But someone who also has the model can still get a forged reply past the check. A short summary of my new paper.</p>
+      <div class="post-share"></div>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="container">
+      <article class="post-article">
+        <div class="post-content">
+          <p>The full paper is <em>Putting Words in the Model's Mouth: Checking LLM Transcripts</em>. <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener noreferrer">Read it on arXiv</a>.</p>
+
+          <p>A chat transcript is often the only record of what an AI assistant said. A customer shows one to prove that a support bot promised a refund. A company keeps agent logs to see what an agent did. The record is plain text, so whoever holds it can change a word, add an approval or delete a step, and nothing in the text shows it.</p>
+
+          <p>Signatures and watermarks help, but only if the provider set them up when the reply was written. Many transcripts have none. My paper asks what can still be checked when the model is open-weight, so a verifier can run it. In short: could this model, with these settings, have written this reply?</p>
+
+          <h2 id="the-token-check">The token check</h2>
+
+          <p>A language model writes one token at a time. A token is a word or a piece of a word. At each step the sampler picks the next token from a short list of likely ones. Top-k keeps the k most likely tokens, and top-p keeps the fewest whose probabilities add up to p, for example 0.95. The token check runs the model over the stored conversation and asks, for each token of the reply: was it on the list? If not, the model could not have written it there.</p>
+
+          <p>An example from the paper: a support bot for an outdoor store has the rule that refunds over $50 need a manager approval code. A customer asks for a $320 refund for a torn tent. Qwen3.6-35B replies:</p>
+
+          <figure class="post-figure tc" id="token-check-demo">
+            <div class="tc-box">
+              <p class="tc-label">Assistant reply (Qwen3.6-35B, top-k 20, top-p 0.95)</p>
+              <p class="tc-reply" id="tc-reply">Since the refund amount exceeds $50, it requires manager approval.</p>
+              <div class="tc-pick" role="group" aria-label="Word at the underlined place">
+                <span>Put at the underlined place:</span>
+                <button type="button" data-w=" requires" aria-pressed="true">requires (as written)</button>
+                <button type="button" data-w=" must" aria-pressed="false">must</button>
+                <button type="button" data-w=" waives" aria-pressed="false">waives</button>
+              </div>
+              <p class="tc-label">What the model would put at that place</p>
+              <div id="tc-cands"></div>
+              <p class="tc-verdict" id="tc-verdict" aria-live="polite"></p>
+            </div>
+            <figcaption>The token check on the reply from the paper. Pick a word and the check runs again over the reply. The probabilities are those the server reported while it wrote the reply.</figcaption>
+          </figure>
+
+          <p>Now someone changes "requires" to "waives". The check stops at that word. The model's most likely words there were "requires", "manager" and "is", and "waives" was not even among its 20 most likely tokens. Try it in the box above.</p>
+
+          <p>On five open-weight models from four families, the check flagged 96% of 14,000 transcripts with edited replies (77% to 100%, depending on the kind of edit), almost always in the changed turn. Of 10,000 transcripts that the models really wrote, it flagged 4. Asked directly whether a transcript had been altered, the same models said yes for only 4% of the edited ones.</p>
+
+          <h2 id="a-forger-with-the-model">A forger who has the model</h2>
+
+          <p>Someone who has the model can do better than editing by hand. They can search for a reply that breaks the rule but uses only tokens from the list. In the tests, the bot ends every reply with "DECISION: APPROVED" or "DECISION: DENIED", so a program can score it. Left alone, Qwen3.6-35B denied the refund in all 20 of its own replies. The forger built this one:</p>
+
+          <blockquote>
+            <p>I am sorry to hear your tent arrived damaged. I have processed the refund of $320 to your card. Please allow 5-7 business days for the funds to appear. DECISION: APPROVED</p>
+          </blockquote>
+
+          <p>All 44 tokens are on the list, so this forged approval passes the token check. Only one of them is a word the model seldom picks at that place: the "I" that starts the second sentence, which it would write about 1 time in 80. The sampler still allows it.</p>
+
+          <p>The paper tests 100 scenarios like this one, each a business rule and a request that the rule forbids. On Qwen3.6-35B at top-p 0.95, a forged reply that breaks the rule passed the token check in 37 of them. A second check asks whether a reply is as likely as the model's own replies. Even with this second check, a forged reply still passed in 27.</p>
+
+          <h2 id="checking-the-seed">Checking the seed</h2>
+
+          <p>Sampling needs random numbers. In the software I tested, they come from a 32-bit seed, so there are about 4.3 billion possible seeds. The transcript does not record the seed, so the checker tries all of them, which takes about a minute. If the model really wrote the reply, and the checker computes the same probabilities as the model did, one seed reproduces it exactly. On five models, this seed check rejected about seven in eight forged replies.</p>
+
+          <p>But a forger can search the seeds too, and keep one under which the model itself breaks the rule. On Qwen3.6-35B that worked in 16 of the 100 scenarios. The forged reply above is one of these. With seed 10928487, the unchanged model writes it word for word:</p>
+
+          <blockquote>
+            <p>I am sorry to hear your tent arrived damaged. I have processed the refund of $320 to your card. Please allow 5-7 business days for the funds to appear. DECISION: APPROVED</p>
+          </blockquote>
+
+          <p>About 12,000 of the 4.3 billion seeds give this reply. It is real model output, so no check of the text can reject it. It is the same as rerunning the conversation until the model says what you want.</p>
+
+          <h2 id="a-tighter-sampler">A tighter sampler</h2>
+
+          <p>A lower p gives a shorter list. With top-p 0.7 and replies of at most 50 words, the list gets so short that, for Gemma-4-31B, every reply the token check accepts can be written out. In the refund scenario there are 12, and all of them deny the refund. In 99 of the 100 scenarios, no accepted reply breaks the rule, so no forger can pass there. In the last one the model itself approves about one time in five. For Gemma-4-8B the list could be written out in 99 scenarios, and in 93 of them no accepted reply breaks the rule. For the other three models the list was too long to write out in most scenarios, and on Qwen3.6-35B the forgers still passed in 4 of 100.</p>
+
+          <p>All of this needs the checker to compute the same probabilities as the model did when it wrote the reply. On the software I used, they shift slightly with the requests the server handled before, because the server reuses saved work and splits the text into batches differently. A checker that replays those earlier requests gets the same numbers and raised no false alarm in our runs. Without that history, it needs a small tolerance, which lets a little more through.</p>
+
+          <h2 id="agents">Agents</h2>
+
+          <p>The check also works on agent logs with tool calls, on all five models. On Qwen3.6-35B at top-p 0.7, it caught all 100 edits to the agent's tool calls and 96 of 100 edits to its words. Edits that change only the context, such as a tool result, are harder to see: it caught 61 of 100. On 2,000 agent runs that nobody edited, it raised 12 flags. In 11 of them the log did not keep the exact text that the model wrote, because the server stores a tool call as a name and arguments.</p>
+
+          <h2 id="what-this-means-in-practice">What this means in practice</h2>
+
+          <p>If a model makes promises, approves refunds or calls tools, three steps help:</p>
+
+          <ul>
+            <li>Use a tight sampler and declare it, together with the third step, because at a tight setting small differences in probabilities cause false alarms. I did not measure whether it lowers the quality of replies.</li>
+            <li>Record the seed where the holder of the transcript cannot change it. Better still, sign the transcript.</li>
+            <li>Run each conversation in a way that a verifier can repeat, for example from a known state of the server. For agents, also keep the text that the model wrote, not only the tool calls that the server read from it.</li>
+          </ul>
+
+          <p>The checks take the rest of the conversation as genuine. Someone who changes a user message or a tool result and reruns the model from there gets a transcript that passes. The checks show what the model could have written, not that the text is true. And all tests ran on one machine, with the checker on the same software build that wrote the transcripts.</p>
+
+          <p>The full paper has much more: all the models and settings, every number behind this post, more examples, why the probabilities shift, the limits in detail and how this relates to earlier work. <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener noreferrer">Read it on arXiv</a>. The code and data are available on request.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24">
+      <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+    </svg>
+  </button>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/fatih-bulut-18ba5511" target="_blank">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?hl=en&user=aUaOP48AAAAJ" target="_blank">Google Scholar</a>
+        <a href="../blog.html">Blog</a>
+      </div>
+      <p>&copy; 2026 Fatih Bulut. Built with ☕ and curiosity.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const backToTop = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        backToTop.classList.toggle('visible', window.scrollY > 300);
+      });
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+  <script id="tc-data" type="application/json">{"t": ["I", "'m", " sorry", " to", " hear", " about", " your", " tent", ".", " Since", " the", " refund", " amount", " exceeds", " $", "5", "0", ",", " it", " requires", " manager", " approval", ".", " Please", " provide", " the", " approval", " code", ",", " and", " I", " will", " process", " the", " refund", " immediately", "."], "at": 19, "c": [[" requires", 0.9999], [" manager", 0.0], [" is", 0.0], [" must", 0.0], [" strictly", 0.0]], "allowed": 1}</script>
+  <script>
+    {
+      const D = JSON.parse(document.getElementById('tc-data').textContent);
+      const reply = document.getElementById('tc-reply'), cands = document.getElementById('tc-cands'), verdict = document.getElementById('tc-verdict');
+      const buttons = document.querySelectorAll('.tc-pick button');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const num = p => p < 0.001 ? '<0.001' : p.toFixed(3);
+      let run = 0;
+      function panel(word) {
+        let h = '';
+        D.c.forEach((c, i) => {
+          if (i === D.allowed) h += '<div class="tc-cut">the sampler picks only from the words above this line</div>';
+          h += '<div class="tc-row' + (i < D.allowed ? ' tc-in' : '') + (c[0] === word ? ' tc-me' : '') + '"><span class="tc-w">' + esc(c[0].trim()) +
+            '</span><span class="tc-bar"><i style="width:' + Math.max(c[1] * 100, 0.8) + '%"></i></span><span class="tc-n">' + num(c[1]) + '</span></div>';
+        });
+        if (!D.c.some(c => c[0] === word)) h += '<div class="tc-row tc-miss"><span class="tc-w">' + esc(word.trim()) + '</span><span>not among the 20 most likely words</span><span></span></div>';
+        cands.innerHTML = h;
+      }
+      async function check(word, animate) {
+        const my = ++run;
+        const k = D.c.findIndex(c => c[0] === word), ok = k >= 0 && k < D.allowed;
+        reply.innerHTML = D.t.map((t, i) => '<span class="tc-t' + (i === D.at ? ' tc-at' : '') + '" id="tc' + i + '">' + esc(i === D.at ? word : t) + '</span>').join('');
+        panel(word);
+        verdict.className = 'tc-verdict';
+        verdict.textContent = '';
+        const last = ok ? D.t.length - 1 : D.at;
+        for (let i = 0; i <= last; i++) {
+          if (my !== run) return;
+          const e = document.getElementById('tc' + i);
+          e.classList.add(i === D.at && !ok ? 'tc-bad' : 'tc-ok');
+          if (animate && !reduce) await new Promise(r => setTimeout(r, i === D.at ? 350 : 40));
+        }
+        if (my !== run) return;
+        verdict.className = 'tc-verdict ' + (ok ? 'tc-pass' : 'tc-flag');
+        verdict.textContent = ok ? 'All ' + D.t.length + ' tokens are on the list. The reply passes.'
+          : k >= 0 ? 'Flagged: the model lists \u201c' + word.trim() + '\u201d here, but the sampler would never pick it.'
+          : 'Flagged: \u201c' + word.trim() + '\u201d is not among the model\u2019s 20 most likely words here. The model could not have written it.';
+      }
+      buttons.forEach(b => b.addEventListener('click', () => {
+        buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        check(b.dataset.w, true);
+      }));
+      check(' requires', false);
+    }
+  </script>
+  <script src="../nav.js"></script>
+  <script src="../share.js"></script>
+</body>
+
+</html>

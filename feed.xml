@@ -6,7 +6,18 @@
     <description>Posts on AI and security, and news of talks, papers, podcasts and other updates.</description>
     <language>en</language>
     <atom:link href="https://bulutmf.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Could the Model Have Said This?</title>
+      <link>https://bulutmf.github.io/posts/could-the-model-have-said-this.html</link>
+      <guid isPermaLink="true">https://bulutmf.github.io/posts/could-the-model-have-said-this.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Anyone can edit a chat transcript. If the model is open-weight, each token of a stored reply can be checked against what the model could have written. On five models this check flags 96% of edited transcripts. A forger who has the model can still pass it with a reply that breaks the rules, and the paper measures how often this happens under each stronger check.</description>
+      <category>Security</category>
+      <category>AI</category>
+      <category>LLMs</category>
+      <category>Agents</category>
+    </item>
     <item>
       <title>Spoke at AI Connect Istanbul on how AI models are becoming the new TTPs</title>
       <link>https://www.youtube.com/watch?v=cuTuCF_CglE</link>
