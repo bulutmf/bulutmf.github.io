@@ -54,7 +54,7 @@ At IBM Research, as a Senior Technical Staff Member, I built ML-driven solutions
 
 ## Publications
 
-- [Putting Words in the Model's Mouth: Checking LLM Transcripts](https://bulutmf.github.io/posts/could-the-model-have-said-this.html): M.F. Bulut. Arxiv, 2026. Blog post
+- [Putting Words in the Model's Mouth: Checking LLM Transcripts](https://arxiv.org/abs/2612.37918): M.F. Bulut. Arxiv, 2026. Arxiv
 - [Can an LLM Find a Backdoor by Reading a Model's Weights? Reviewing Finetuned Updates from a One-Page Summary of the Weight Change](https://arxiv.org/abs/2611.35561): M.F. Bulut. Arxiv, 2026. Arxiv
 - [AVDA: Autonomous Vibe Detection Authoring for Cybersecurity](https://arxiv.org/abs/2603.25930): M.F. Bulut, C. DePaolis, R. Batta, A. Mangal. Conference, 2026. ACM International Conference on the Foundations of Software Engineering (FSE) 2026
 - [Turning Threat Reports into Detection Insights with AI](https://www.microsoft.com/en-us/security/blog/2026/01/29/turning-threat-reports-detection-insights-ai/): M.F. Bulut. Blog, 2026. Microsoft Security Blog
