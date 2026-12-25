@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script src="../analytics.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Ear of Dionysius: A Timing Leak Between AI Agents That Share a Model | Fatih Bulut</title>
+  <meta name="description"
+    content="AI agents with different permissions can share one local model server. When a llama.cpp server serves their requests in parallel with a mixture-of-experts model, one agent can learn about another&#39;s request by timing its own. A short summary of my new paper.">
+  <meta name="author" content="Fatih Bulut">
+  <meta property="og:title" content="The Ear of Dionysius: A Timing Leak Between AI Agents That Share a Model">
+  <meta property="og:description"
+    content="AI agents with different permissions can share one local model server. When a llama.cpp server serves their requests in parallel with a mixture-of-experts model, one agent can learn about another&#39;s request by timing its own. A short summary of my new paper.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bulutmf.github.io/posts/ear-of-dionysius.html">
+  <meta property="og:image" content="https://bulutmf.github.io/images/cards/ear-of-dionysius.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Ear of Dionysius: A Timing Leak Between AI Agents That Share a Model">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* The schematic of this post: space above it, no wider than 680px, centered, on white with a small margin. */
+    .post-article .post-content .ear-step { margin-top: 1.6rem; }
+    .post-article .post-content .ear-step img { max-width: 680px; margin: 0 auto; padding: 0.5rem 0.9rem; box-sizing: border-box; background: #fff; }
+    @media (max-width: 600px) { .post-article .post-content .ear-step img { padding: 0.4rem 0.3rem; } }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Fatih Bulut: Blog and News" href="../feed.xml">
+</head>
+
+<body>
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand">Fatih Bulut</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../blog.html" class="active">Blog</a></li>
+        <li>
+          <a href="https://www.linkedin.com/in/fatih-bulut-18ba5511" target="_blank" class="nav-icon" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://scholar.google.com/citations?hl=en&user=aUaOP48AAAAJ" target="_blank" class="nav-icon"
+            title="Google Scholar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="blog-header post-header">
+    <div class="container">
+      <a href="../blog.html" class="post-back-link">← Back to Blog</a>
+      <div class="blog-card-meta post-meta">
+        <span class="blog-date">Dec 25, 2026</span>
+        <div class="blog-tags">
+          <span class="blog-tag">Security</span>
+          <span class="blog-tag">AI</span>
+          <span class="blog-tag">LLMs</span>
+          <span class="blog-tag">Agents</span>
+        </div>
+      </div>
+      <h1 class="post-title">The Ear of Dionysius: A Timing Leak Between AI Agents That Share a Model</h1>
+      <p class="post-deck">AI agents with different permissions can share one local model server. When a llama.cpp server serves their requests in parallel with a mixture-of-experts model, one agent can learn about another's request by timing its own. A short summary of my new paper.</p>
+      <div class="post-share"></div>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="container">
+      <article class="post-article">
+        <div class="post-content">
+          <p>The full paper is <em>The Ear of Dionysius: A Timing Side Channel Between AI Agents That Share a Mixture-of-Experts Model</em>. <!-- ARXIV-LINK -->It is submitted to arXiv, and I will add the link here when arXiv announces it.</p>
+
+          <p>Several AI agents on a user's machine can share one local model server, and they need not have the same permissions. A sandbox or a permission set can keep an agent away from the user's files and from another agent's data. But every agent that uses the model must reach the model server. My paper asks what one client of a llama.cpp server learns about another from the timing of its own requests.</p>
+
+          <p>The name comes from the Ear of Dionysius, a cave in Syracuse, Sicily. Legend says that the tyrant Dionysius listened there to the whispers of his prisoners, which the shape of the cave carried to him.</p>
+
+          <h2 id="how-the-leak-works">How the leak works</h2>
+
+          <p>A llama.cpp server that serves requests in parallel computes one token for every active request in each step. In a mixture-of-experts model, each layer holds many small sub-networks, called experts, and only the few that a router picks for a token are computed. A step is then shorter when two requests compute the same tokens and so use the same experts. An agent that times its own tokens therefore learns something about the other request.</p>
+
+          <figure class="post-figure ear-step">
+            <a href="../images/ear_of_dionysius_step.svg" target="_blank" rel="noopener noreferrer">
+              <img src="../images/ear_of_dionysius_step.svg" alt="One step with two active requests, in one layer with 12 experts, shown for two cases. Different experts: the other user's token and the observer's token each use 3 experts and share none, so the step needs 6 experts and is longer. The same experts: both tokens use the same 3 experts, so the step needs 3 experts and is shorter." width="520" height="152" loading="lazy">
+            </a>
+            <figcaption>A step needs fewer experts when the tokens of two requests use the same ones. One step with two active requests, in one layer of the model. Filled circles are the experts that a token uses. The drawing has 12 experts and 3 per token.</figcaption>
+          </figure>
+
+          <h2 id="what-the-observer-learned">What the observer learned</h2>
+
+          <p>I found two leaks in llama.cpp builds of December 2026, among them the official release. The first needs no special option on the server. The observer, the client that times its own requests, knew nothing of the other user's request except a list of eight topics: code, math, health, law, finance, cooking, travel and fiction. During the reply it sent short requests of its own on each topic and named the one that ran fastest compared with its usual speed.</p>
+
+          <p>On Qwen3-30B, a mixture-of-experts model, it named the topic of a reply of about 830 tokens in 43 of 48 trials on an Apple machine and in 42 of 48 on a PC, where chance is 6. It also named the language of the reply among six, in up to 39 of 48 trials (Qwen3.6-35B on the PC, chance 8). Models without experts stayed at chance in both tests.</p>
+
+          <p>The second leak needs an optional cache on the GPU for expert weights, which all requests share. It is off by default. On Qwen3-30B, with a cache for 73% of the expert weights and a freshly started server, the observer knew a chat except for one word that the user typed. It picked that word from eight candidates in 40 of 48 runs. The control, where the message was never sent, gave 9.</p>
+
+          <h2 id="what-stops-it">What stops it</h2>
+
+          <p>Started with no option, the llama.cpp server program serves four requests at once and shows the topic leak. Serving one request at a time removed it on both machines, at the cost of waiting time. That should not stop the second leak, whose test runs after the other user's request. I did not test it. One server process per user removed the topic leak in a test on the Apple machine.</p>
+
+          <h2 id="limits">Limits</h2>
+
+          <p>These were local tests. Observer, other user and server ran on one machine, with clients that I wrote. I did not test a network or the traffic of real agents. The observer needs a list of candidates and learns which of them is true. The topic test needs a reply of a few hundred tokens.</p>
+
+          <p>Ollama runs the same server program. As installed, it started the server for one request at a time on both machines. Set to four requests at once and used through its own API, it showed a weak topic leak on the PC and none on the Apple machine.</p>
+
+          <h2 id="disclosure">Disclosure</h2>
+
+          <p>The llama.cpp security policy does not count leaks between the users of one server as vulnerabilities. So I am reporting the findings to the llama.cpp project as a public issue, with a short reproduction script.</p>
+
+          <p>The full paper has all the models and a third test, with known texts. <!-- ARXIV-LINK -->It is submitted to arXiv, and the link will be added to this post when arXiv announces it. The code and data are available on request.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24">
+      <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+    </svg>
+  </button>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/fatih-bulut-18ba5511" target="_blank">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?hl=en&user=aUaOP48AAAAJ" target="_blank">Google Scholar</a>
+        <a href="../blog.html">Blog</a>
+      </div>
+      <p>&copy; 2026 Fatih Bulut. Built with ☕ and curiosity.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const backToTop = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        backToTop.classList.toggle('visible', window.scrollY > 300);
+      });
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+  <script src="../nav.js"></script>
+  <script src="../share.js"></script>
+</body>
+
+</html>

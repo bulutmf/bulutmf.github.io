@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 152" width="520" height="152" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect x="0" y="0" width="520" height="152" fill="white"/>
+<text x="122" y="60" text-anchor="end" fill="#111">other user's token</text>
+<text x="122" y="84" text-anchor="end" fill="#111">observer's token</text>
+<text x="122" y="118" text-anchor="end" fill="#111">the step needs</text>
+<text x="216.5" y="26" text-anchor="middle" fill="#111">Different experts</text>
+<line x1="126" y1="97" x2="307" y2="97" stroke="#999999"/>
+<circle cx="134" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="149" cy="56" r="5.5" fill="#E69F00" stroke="#E69F00" stroke-width="1"/>
+<circle cx="164" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="179" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="194" cy="56" r="5.5" fill="#E69F00" stroke="#E69F00" stroke-width="1"/>
+<circle cx="209" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="224" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="239" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="254" cy="56" r="5.5" fill="#E69F00" stroke="#E69F00" stroke-width="1"/>
+<circle cx="269" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="284" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="299" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="134" cy="80" r="5.5" fill="#0072B2" stroke="#0072B2" stroke-width="1"/>
+<circle cx="149" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="164" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="179" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="194" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="209" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="224" cy="80" r="5.5" fill="#0072B2" stroke="#0072B2" stroke-width="1"/>
+<circle cx="239" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="254" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="269" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="284" cy="80" r="5.5" fill="#0072B2" stroke="#0072B2" stroke-width="1"/>
+<circle cx="299" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="134" cy="114" r="5.5" fill="#333333" stroke="#333333" stroke-width="1"/>
+<circle cx="149" cy="114" r="5.5" fill="#333333" stroke="#333333" stroke-width="1"/>
+<circle cx="164" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="179" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="194" cy="114" r="5.5" fill="#333333" stroke="#333333" stroke-width="1"/>
+<circle cx="209" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="224" cy="114" r="5.5" fill="#333333" stroke="#333333" stroke-width="1"/>
+<circle cx="239" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="254" cy="114" r="5.5" fill="#333333" stroke="#333333" stroke-width="1"/>
+<circle cx="269" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="284" cy="114" r="5.5" fill="#333333" stroke="#333333" stroke-width="1"/>
+<circle cx="299" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<text x="216.5" y="142" text-anchor="middle" fill="#111">6 experts: longer step</text>
+<text x="426.5" y="26" text-anchor="middle" fill="#111">The same experts</text>
+<line x1="336" y1="97" x2="517" y2="97" stroke="#999999"/>
+<circle cx="344" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="359" cy="56" r="5.5" fill="#E69F00" stroke="#E69F00" stroke-width="1"/>
+<circle cx="374" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="389" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="404" cy="56" r="5.5" fill="#E69F00" stroke="#E69F00" stroke-width="1"/>
+<circle cx="419" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="434" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="449" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="464" cy="56" r="5.5" fill="#E69F00" stroke="#E69F00" stroke-width="1"/>
+<circle cx="479" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="494" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="509" cy="56" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="344" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="359" cy="80" r="5.5" fill="#0072B2" stroke="#0072B2" stroke-width="1"/>
+<circle cx="374" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="389" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="404" cy="80" r="5.5" fill="#0072B2" stroke="#0072B2" stroke-width="1"/>
+<circle cx="419" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="434" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="449" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="464" cy="80" r="5.5" fill="#0072B2" stroke="#0072B2" stroke-width="1"/>
+<circle cx="479" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="494" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="509" cy="80" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="344" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="359" cy="114" r="5.5" fill="#333333" stroke="#333333" stroke-width="1"/>
+<circle cx="374" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="389" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="404" cy="114" r="5.5" fill="#333333" stroke="#333333" stroke-width="1"/>
+<circle cx="419" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="434" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="449" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="464" cy="114" r="5.5" fill="#333333" stroke="#333333" stroke-width="1"/>
+<circle cx="479" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="494" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<circle cx="509" cy="114" r="5.5" fill="white" stroke="#999999" stroke-width="1"/>
+<text x="426.5" y="142" text-anchor="middle" fill="#111">3 experts: shorter step</text>
+</svg>

@@ -6,7 +6,18 @@
     <description>Posts on AI and security, and news of talks, papers, podcasts and other updates.</description>
     <language>en</language>
     <atom:link href="https://bulutmf.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>The Ear of Dionysius: A Timing Leak Between AI Agents That Share a Model</title>
+      <link>https://bulutmf.github.io/posts/ear-of-dionysius.html</link>
+      <guid isPermaLink="true">https://bulutmf.github.io/posts/ear-of-dionysius.html</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI agents with different permissions can share one local model server. When a llama.cpp server serves requests in parallel with a mixture-of-experts model, a step is shorter if two requests use the same expert sub-networks, so one agent can learn about another's request by timing its own. In local tests an observer named the topic of a long reply among eight in 43 of 48 trials. Serving one request at a time stopped this leak.</description>
+      <category>Security</category>
+      <category>AI</category>
+      <category>LLMs</category>
+      <category>Agents</category>
+    </item>
     <item>
       <title>Could the Model Have Said This?</title>
       <link>https://bulutmf.github.io/posts/could-the-model-have-said-this.html</link>
